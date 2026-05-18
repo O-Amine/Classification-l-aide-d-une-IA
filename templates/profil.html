@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Profil - IA Vision</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Phosphor Icons for beautiful scalable icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <header class="site-header">
+        <a href="/" class="logo-link">
+            <span class="logo-dot"></span>
+            EnimIA
+        </a>
+        <nav class="nav-links">
+            <a href="/" class="nav-link"><i class="ph ph-house"></i> Accueil</a>
+            <a href="/vetements" class="nav-link"><i class="ph ph-t-shirt"></i> Mode Vêtements</a>
+            <a href="/animaux" class="nav-link"><i class="ph ph-paw-print"></i> Mode Animaux</a>
+            <a href="/omniscient" class="nav-link"><i class="ph ph-sparkle"></i> Mode Omniscient</a>
+            <a href="/profil" class="nav-link active"><i class="ph ph-user"></i> Mon Profil</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="profile-container">
+            <div class="profile-card">
+                <div class="profile-avatar">
+                    <i class="ph ph-user-circle"></i>
+                </div>
+                
+                <!-- INSÉREZ VOTRE NOM ICI -->
+                <h1 class="profile-name">Enima-GIS</h1>
+                
+                <!-- INSÉREZ VOTRE DESCRIPTION / BIO ICI -->
+                <p class="profile-bio">Développeur(se) passionné(e) par l'Intelligence Artificielle et le développement Web Full-Stack.</p>
+                
+                <div class="profile-socials">
+                    <!-- INSÉREZ VOTRE LIEN GITHUB ICI -->
+                    <a href="https://github.com/O-Amine" target="_blank" class="social-btn">
+                        <i class="ph ph-github-logo"></i> GitHub
+                    </a>
+                    
+                    <!-- INSÉREZ VOTRE LIEN LINKEDIN ICI -->
+                    <a href="https://www.linkedin.com/in/amine-ouarti/" target="_blank" class="social-btn">
+                        <i class="ph ph-linkedin-logo"></i> LinkedIn
+                    </a>
+                    
+                    <!-- INSÉREZ VOTRE EMAIL ICI -->
+                    <a href="mailto:amine.ouarti25@gmail.com" class="social-btn">
+                        <i class="ph ph-envelope-simple"></i> Contact
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

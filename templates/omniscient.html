@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mode Omniscient - Analyse Globale</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/analyzer.css') }}">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <header class="site-header">
+        <a href="/" class="logo-link">
+            <span class="logo-dot"></span>
+            EnimIA
+        </a>
+        <nav class="nav-links">
+            <a href="/" class="nav-link"><i class="ph ph-house"></i> Accueil</a>
+            <a href="/vetements" class="nav-link"><i class="ph ph-t-shirt"></i> Mode Vêtements</a>
+            <a href="/animaux" class="nav-link"><i class="ph ph-paw-print"></i> Mode Animaux</a>
+            <a href="/omniscient" class="nav-link active"><i class="ph ph-sparkle"></i> Mode Omniscient</a>
+            <a href="/profil" class="nav-link"><i class="ph ph-user"></i> Mon Profil</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="analyzer-container" style="max-width: 900px;">
+            <a href="/" class="back-btn">
+                <i class="ph ph-arrow-left"></i> Retour au Hub
+            </a>
+
+            <h1 class="main-title" style="margin-top: 1rem;">Analyse Globale (Omniscient)</h1>
+            <p class="sub-title">Ce mode interroge simultanément les modèles de vêtements et d'animaux/véhicules.</p>
+
+            <!-- Upload Zone -->
+            <div class="upload-zone" id="uploadZone">
+                <i class="ph ph-sparkle upload-icon" style="color: var(--primary-color);"></i>
+                <p class="upload-text">Glissez-déposez votre image ici</p>
+                <p class="upload-subtext">ou cliquez pour parcourir</p>
+                <input type="file" class="file-input" id="fileInput" accept="image/*">
+            </div>
+
+            <!-- Analysis & Results Panel -->
+            <div class="analysis-panel" id="analysisPanel" style="max-width: 100%; width: 100%;">
+                <div class="preview-container">
+                    <img id="imagePreview" src="" alt="Prévisualisation">
+                </div>
+
+                <div class="loader" id="loader">
+                    <div class="spinner"></div>
+                    <p>Analyse simultanée par tous les modèles en cours...</p>
+                </div>
+
+                <div class="result-display" id="resultDisplay" style="width: 100%;">
+                    <div class="omniscient-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; width: 100%; text-align: left; margin-bottom: 2rem;">
+                        
+                        <!-- Panel Vêtements -->
+                        <div class="model-result-card" id="cardVetements" style="background: var(--bg-color); padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--border-color); display: flex; flex-direction: column; transition: var(--transition);">
+                            <h3 style="margin-bottom: 1rem; color: var(--text-main); display: flex; align-items: center; gap: 0.5rem; font-size: 1.1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
+                                <i class="ph ph-t-shirt" style="color: var(--primary-color);"></i> IA Vêtements
+                            </h3>
+                            <h2 class="result-category" id="resultCategoryVetements" style="font-size: 1.75rem; margin-bottom: 0.5rem; transition: var(--transition);">--</h2>
+                            <p class="result-message" id="resultMessageVetements" style="font-size: 0.9rem; margin-bottom: 1.5rem; min-height: 2.7rem;">--</p>
+                            
+                            <div style="margin-top: auto;">
+                                <div class="confidence-bar-container">
+                                    <div class="confidence-bar" id="confidenceBarVetements"></div>
+                                </div>
+                                <span class="confidence-text" id="confidenceTextVetements">Confiance: --%</span>
+                            </div>
+
+                            <!-- Feedback Area Vêtements -->
+                            <div class="feedback-area" id="feedbackAreaVetements" style="display: none; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
+                                <p style="margin-bottom: 0.75rem; font-weight: 500; font-size: 0.85rem;">Cette prédiction est-elle correcte ?</p>
+                                <div style="display: flex; gap: 0.75rem; justify-content: start; margin-bottom: 1rem;">
+                                    <button id="btnTrueVetements" class="feedback-btn btn-success" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;"><i class="ph ph-check"></i> Vrai</button>
+                                    <button id="btnFalseVetements" class="feedback-btn btn-error" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;"><i class="ph ph-x"></i> Faux</button>
+                                </div>
+                                
+                                <!-- Correction Area -->
+                                <div id="correctionAreaVetements" style="display: none; flex-direction: column; gap: 0.5rem;">
+                                    <label for="correctCategoryVetements" style="font-size: 0.8rem; font-weight: 500;">Quelle est la bonne catégorie ?</label>
+                                    <select id="correctCategoryVetements" class="correction-select" style="padding: 0.4rem; font-size: 0.85rem; width: 100%;">
+                                        <option value="" disabled selected>Sélectionnez...</option>
+                                        <option value="T-shirt/top">T-shirt/top</option>
+                                        <option value="Pantalon">Pantalon</option>
+                                        <option value="Pull">Pull</option>
+                                        <option value="Robe">Robe</option>
+                                        <option value="Manteau">Manteau</option>
+                                        <option value="Sandale">Sandale</option>
+                                        <option value="Chemise">Chemise</option>
+                                        <option value="Basket">Basket</option>
+                                        <option value="Sac">Sac</option>
+                                        <option value="Bottine">Bottine</option>
+                                        <option value="Autre">Autre chose (Hors catégorie)</option>
+                                    </select>
+                                    <button id="btnSendCorrectionVetements" class="feedback-btn" style="background: var(--primary-color); color: white; padding: 0.5rem; justify-content: center; font-size: 0.8rem; border: none; border-radius: var(--radius-sm);">Envoyer la correction</button>
+                                </div>
+                                
+                                <p id="feedbackMessageVetements" style="color: var(--success-text); font-weight: 500; display: none; margin-top: 1rem; font-size: 0.85rem;">Merci pour votre aide !</p>
+                            </div>
+                        </div>
+
+                        <!-- Panel Animaux & Véhicules -->
+                        <div class="model-result-card" id="cardCifar10" style="background: var(--bg-color); padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--border-color); display: flex; flex-direction: column; transition: var(--transition);">
+                            <h3 style="margin-bottom: 1rem; color: var(--text-main); display: flex; align-items: center; gap: 0.5rem; font-size: 1.1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
+                                <i class="ph ph-paw-print" style="color: #10b981;"></i> IA Animaux & Véhicules
+                            </h3>
+                            <h2 class="result-category" id="resultCategoryCifar10" style="font-size: 1.75rem; margin-bottom: 0.5rem; transition: var(--transition);">--</h2>
+                            <p class="result-message" id="resultMessageCifar10" style="font-size: 0.9rem; margin-bottom: 1.5rem; min-height: 2.7rem;">--</p>
+                            
+                            <div style="margin-top: auto;">
+                                <div class="confidence-bar-container">
+                                    <div class="confidence-bar" id="confidenceBarCifar10"></div>
+                                </div>
+                                <span class="confidence-text" id="confidenceTextCifar10">Confiance: --%</span>
+                            </div>
+
+                            <!-- Feedback Area CIFAR-10 -->
+                            <div class="feedback-area" id="feedbackAreaCifar10" style="display: none; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
+                                <p style="margin-bottom: 0.75rem; font-weight: 500; font-size: 0.85rem;">Cette prédiction est-elle correcte ?</p>
+                                <div style="display: flex; gap: 0.75rem; justify-content: start; margin-bottom: 1rem;">
+                                    <button id="btnTrueCifar10" class="feedback-btn btn-success" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;"><i class="ph ph-check"></i> Vrai</button>
+                                    <button id="btnFalseCifar10" class="feedback-btn btn-error" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;"><i class="ph ph-x"></i> Faux</button>
+                                </div>
+                                
+                                <!-- Correction Area -->
+                                <div id="correctionAreaCifar10" style="display: none; flex-direction: column; gap: 0.5rem;">
+                                    <label for="correctCategoryCifar10" style="font-size: 0.8rem; font-weight: 500;">Quelle est la bonne catégorie ?</label>
+                                    <select id="correctCategoryCifar10" class="correction-select" style="padding: 0.4rem; font-size: 0.85rem; width: 100%;">
+                                        <option value="" disabled selected>Sélectionnez...</option>
+                                        <option value="Avion">Avion</option>
+                                        <option value="Automobile">Automobile</option>
+                                        <option value="Oiseau">Oiseau</option>
+                                        <option value="Chat">Chat</option>
+                                        <option value="Cerf">Cerf</option>
+                                        <option value="Chien">Chien</option>
+                                        <option value="Grenouille">Grenouille</option>
+                                        <option value="Cheval">Cheval</option>
+                                        <option value="Bateau">Bateau</option>
+                                        <option value="Camion">Camion</option>
+                                        <option value="Autre">Autre chose (Hors catégorie)</option>
+                                    </select>
+                                    <button id="btnSendCorrectionCifar10" class="feedback-btn" style="background: var(--primary-color); color: white; padding: 0.5rem; justify-content: center; font-size: 0.8rem; border: none; border-radius: var(--radius-sm);">Envoyer la correction</button>
+                                </div>
+                                
+                                <p id="feedbackMessageCifar10" style="color: var(--success-text); font-weight: 500; display: none; margin-top: 1rem; font-size: 0.85rem;">Merci pour votre aide !</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <button class="reset-btn" id="resetBtn" style="margin-top: 1rem; width: auto; display: block; margin-left: auto; margin-right: auto;">Analyser une autre image</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/omniscient.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# Ignorer le contenu des dossiers d'apprentissage actif et d'archivage
+dataset_correction/
+archives_correction/
+
+# Ignorer les fichiers de cache Python et de compilation
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Fichiers système
+.DS_Store
+Thumbs.db

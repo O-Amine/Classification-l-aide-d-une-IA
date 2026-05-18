@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IA Vêtements - Analyse</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/analyzer.css') }}">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <header class="site-header">
+        <a href="/" class="logo-link">
+            <span class="logo-dot"></span>
+            EnimIA
+        </a>
+        <nav class="nav-links">
+            <a href="/" class="nav-link"><i class="ph ph-house"></i> Accueil</a>
+            <a href="/vetements" class="nav-link active"><i class="ph ph-t-shirt"></i> Mode Vêtements</a>
+            <a href="/animaux" class="nav-link"><i class="ph ph-paw-print"></i> Mode Animaux</a>
+            <a href="/omniscient" class="nav-link"><i class="ph ph-sparkle"></i> Mode Omniscient</a>
+            <a href="/profil" class="nav-link"><i class="ph ph-user"></i> Mon Profil</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="analyzer-container">
+            <a href="/" class="back-btn">
+                <i class="ph ph-arrow-left"></i> Retour au Hub
+            </a>
+
+            <h1 class="main-title" style="margin-top: 1rem;">Analyseur de Vêtements</h1>
+            <p class="sub-title">Glissez une image ou cliquez pour analyser un vêtement.</p>
+
+            <!-- Upload Zone -->
+            <div class="upload-zone" id="uploadZone">
+                <i class="ph ph-upload-simple upload-icon"></i>
+                <p class="upload-text">Glissez-déposez votre image ici</p>
+                <p class="upload-subtext">ou cliquez pour parcourir</p>
+                <input type="file" class="file-input" id="fileInput" accept="image/*">
+            </div>
+
+            <!-- Analysis & Results Panel -->
+            <div class="analysis-panel" id="analysisPanel">
+                <div class="preview-container">
+                    <img id="imagePreview" src="" alt="Prévisualisation">
+                </div>
+
+                <div class="loader" id="loader">
+                    <div class="spinner"></div>
+                    <p>Analyse par l'IA en cours...</p>
+                </div>
+
+                <div class="result-display" id="resultDisplay">
+                    <h2 class="result-category" id="resultCategory">--</h2>
+                    <p class="result-message" id="resultMessage">--</p>
+                    
+                    <div class="confidence-bar-container">
+                        <div class="confidence-bar" id="confidenceBar"></div>
+                    </div>
+                    <span class="confidence-text" id="confidenceText">Confiance: --%</span>
+
+                    <!-- Feedback Area -->
+                    <div class="feedback-area" id="feedbackArea" style="display: none; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
+                        <p style="margin-bottom: 1rem; font-weight: 500;">Cette prédiction est-elle correcte ?</p>
+                        <div style="display: flex; gap: 1rem; justify-content: center; margin-bottom: 1rem;">
+                            <button id="btnTrue" class="feedback-btn btn-success"><i class="ph ph-check"></i> Vrai</button>
+                            <button id="btnFalse" class="feedback-btn btn-error"><i class="ph ph-x"></i> Faux</button>
+                        </div>
+                        
+                        <!-- Correction Area -->
+                        <div id="correctionArea" style="display: none; flex-direction: column; gap: 0.5rem;">
+                            <label for="correctCategory">Quelle est la bonne catégorie ?</label>
+                            <select id="correctCategory" class="correction-select">
+                                <option value="" disabled selected>Sélectionnez...</option>
+                                <option value="T-shirt/top">T-shirt/top</option>
+                                <option value="Pantalon">Pantalon</option>
+                                <option value="Pull">Pull</option>
+                                <option value="Robe">Robe</option>
+                                <option value="Manteau">Manteau</option>
+                                <option value="Sandale">Sandale</option>
+                                <option value="Chemise">Chemise</option>
+                                <option value="Basket">Basket</option>
+                                <option value="Sac">Sac</option>
+                                <option value="Bottine">Bottine</option>
+                                <option value="Autre">Autre chose (Hors catégorie)</option>
+                            </select>
+                            <button id="btnSendCorrection" class="feedback-btn" style="background: var(--primary-color); color: white;">Envoyer la correction</button>
+                        </div>
+                        
+                        <p id="feedbackMessage" style="color: var(--success-text); font-weight: 500; display: none; margin-top: 1rem;">Merci pour votre aide !</p>
+                    </div>
+
+                    <button class="reset-btn" id="resetBtn">Analyser une autre image</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/vetements.js') }}"></script>
+</body>
+</html>

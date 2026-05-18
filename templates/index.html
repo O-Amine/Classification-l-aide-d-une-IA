@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IA Vision Hub</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/hub.css') }}">
+    <!-- Phosphor Icons for beautiful scalable icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <header class="site-header">
+        <a href="/" class="logo-link">
+            <span class="logo-dot"></span>
+            EnimIA
+        </a>
+        <nav class="nav-links">
+            <a href="/" class="nav-link active"><i class="ph ph-house"></i> Accueil</a>
+            <a href="/vetements" class="nav-link"><i class="ph ph-t-shirt"></i> Mode Vêtements</a>
+            <a href="/animaux" class="nav-link"><i class="ph ph-paw-print"></i> Mode Animaux</a>
+            <a href="/omniscient" class="nav-link"><i class="ph ph-sparkle"></i> Mode Omniscient</a>
+            <a href="/profil" class="nav-link"><i class="ph ph-user"></i> Mon Profil</a>
+        </nav>
+    </header>
+
+    <main>
+        <h1 class="main-title">Sélectionnez un modèle</h1>
+        <p class="sub-title">Choisissez le moteur d'intelligence artificielle adapté à votre besoin d'analyse d'image.</p>
+
+        <div class="hub-grid">
+            <!-- Mode Vêtements -->
+            <a href="/vetements" class="hub-card">
+                <i class="ph ph-t-shirt hub-card-icon"></i>
+                <h2>Mode Vêtements</h2>
+                <p>Analyse et classifie 10 types de vêtements avec précision.</p>
+            </a>
+
+            <!-- Mode Animaux -->
+            <a href="/animaux" class="hub-card">
+                <i class="ph ph-paw-print hub-card-icon" style="color: #10b981;"></i>
+                <h2>Mode Animaux</h2>
+                <p>Identification d'espèces animales terrestres et véhicules.</p>
+            </a>
+
+            <!-- Mode Omniscient -->
+            <a href="/omniscient" class="hub-card">
+                <i class="ph ph-sparkle hub-card-icon" style="color: var(--primary-color);"></i>
+                <h2>Mode Omniscient</h2>
+                <p>Analyse globale combinant tous les modèles disponibles.</p>
+            </a>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,71 @@
+/* ==========================================
+   HUB / LANDING PAGE SPECIFIC STYLES
+   ========================================== */
+
+.hub-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.hub-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    text-decoration: none;
+    color: var(--text-main);
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 280px;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow: hidden;
+}
+
+.hub-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+    border-color: rgba(0, 112, 243, 0.2);
+}
+
+.hub-card-icon {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+}
+
+.hub-card h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.5px;
+}
+
+.hub-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* Disabled State for "Coming Soon" */
+.hub-card.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background: #fdfdfd;
+}
+
+.hub-card.disabled:hover {
+    transform: none;
+    box-shadow: var(--shadow-sm);
+    border-color: var(--border-color);
+}
+
+.hub-card.disabled .badge {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+}
